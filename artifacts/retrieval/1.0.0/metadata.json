@@ -1,0 +1,29 @@
+{
+  "method_key": "tfidf_cosine",
+  "method_name": "TF-IDF + Cosine Similarity",
+  "representation": "TF-IDF",
+  "index_version": "1.0.0",
+  "indexed_count": 2699,
+  "validated_threshold": 0.2,
+  "validation_eval": {
+    "evaluated_queries": 122,
+    "k": 5,
+    "precision_at_k": 0.12131147540983604,
+    "recall_at_k": 0.5446721311475409,
+    "f1_at_threshold": 0.2957393483709273,
+    "validated_threshold": 0.2,
+    "avg_retrieval_latency_ms": 2.279555319546489,
+    "notes": "Evaluated on 122 verified duplicate queries. Unlinked pairs are not treated as verified non-duplicates."
+  },
+  "test_eval": {
+    "evaluated_queries": 120,
+    "k": 5,
+    "precision_at_k": 0.14666666666666667,
+    "recall_at_k": 0.6513888888888888,
+    "f1_at_threshold": 0.31282051282051276,
+    "validated_threshold": 0.2,
+    "avg_retrieval_latency_ms": 2.297298958092142,
+    "notes": "Evaluated on 120 verified duplicate queries. Unlinked pairs are not treated as verified non-duplicates."
+  },
+  "evaluated_at": "2026-12-10T11:17:43.349742+00:00"
+}

@@ -1,0 +1,578 @@
+{
+  "eda": {
+    "total_samples": 9185,
+    "char_len_min": 26,
+    "char_len_median": 245.0,
+    "char_len_mean": 321.58464888405007,
+    "char_len_p95": 776.0,
+    "char_len_max": 10177,
+    "token_len_median": 54.0,
+    "token_len_mean": 68.03854109961894,
+    "vocab_size_raw": 9780,
+    "vocab_size_filtered_min3": 6827,
+    "avg_tags_per_sample": 1.6100163309744149,
+    "top_unigrams": [
+      [
+        "input",
+        17307
+      ],
+      [
+        "int",
+        16129
+      ],
+      [
+        "print",
+        15701
+      ],
+      [
+        "range",
+        12240
+      ],
+      [
+        "==",
+        12213
+      ],
+      [
+        "split",
+        9683
+      ],
+      [
+        "+=",
+        9417
+      ],
+      [
+        "map",
+        7595
+      ],
+      [
+        "ans",
+        5880
+      ],
+      [
+        "len",
+        5087
+      ],
+      [
+        "list",
+        4906
+      ],
+      [
+        "append",
+        4406
+      ]
+    ],
+    "top_bigrams": [
+      [
+        "in range",
+        12076
+      ],
+      [
+        "int input",
+        11017
+      ],
+      [
+        "for i",
+        10327
+      ],
+      [
+        "i in",
+        10281
+      ],
+      [
+        "input split",
+        8506
+      ],
+      [
+        "map int",
+        7031
+      ],
+      [
+        "range n",
+        5129
+      ],
+      [
+        "i +",
+        3598
+      ],
+      [
+        "list map",
+        3469
+      ],
+      [
+        "n int",
+        3153
+      ],
+      [
+        "i -",
+        2737
+      ],
+      [
+        "n -",
+        2502
+      ]
+    ],
+    "tag_counts": {
+      "implementation": 6013,
+      "greedy": 2258,
+      "dp": 883,
+      "brute force": 2105,
+      "constructive algorithms": 1267,
+      "divide and conquer": 33,
+      "binary search": 613,
+      "two pointers": 343,
+      "bitmasks": 165,
+      "meet-in-the-middle": 19,
+      "ternary search": 13,
+      "sortings": 1076
+    }
+  },
+  "models": [
+    {
+      "exact_match_accuracy": 0.16175462645647704,
+      "micro_precision": 0.47509929728078215,
+      "micro_recall": 0.6685296646603611,
+      "micro_f1": 0.5554563314877656,
+      "macro_precision": 0.2583702374861936,
+      "macro_recall": 0.4008800853724199,
+      "macro_f1": 0.3094488453570574,
+      "hamming_loss": 0.14216358236234863,
+      "micro_roc_auc": 0.8868000901189386,
+      "macro_roc_auc": 0.763619473115705,
+      "threshold": 0.4,
+      "model": "Logistic Regression (OvR)",
+      "family": "Linear",
+      "train_time_s": 1.78
+    },
+    {
+      "exact_match_accuracy": 0.2008224811514736,
+      "micro_precision": 0.5162264150943396,
+      "micro_recall": 0.588134135855546,
+      "micro_f1": 0.5498392282958199,
+      "macro_precision": 0.29123638625979703,
+      "macro_recall": 0.3375558567648807,
+      "macro_f1": 0.31210399138930894,
+      "hamming_loss": 0.12794151245145077,
+      "micro_roc_auc": 0.8697922076568702,
+      "macro_roc_auc": 0.7396496116042279,
+      "threshold": -0.1,
+      "model": "Linear SVM (OvR)",
+      "family": "Margin / Kernel",
+      "train_time_s": 2.08
+    },
+    {
+      "exact_match_accuracy": 0.20562028786840303,
+      "micro_precision": 0.5246838025295798,
+      "micro_recall": 0.5528804815133276,
+      "micro_f1": 0.5384132300607075,
+      "macro_precision": 0.297419733037347,
+      "macro_recall": 0.33438982865259764,
+      "macro_f1": 0.31344565205130553,
+      "hamming_loss": 0.12594242631939684,
+      "micro_roc_auc": 0.8864433410022028,
+      "macro_roc_auc": 0.7457845894021452,
+      "threshold": 0.5,
+      "model": "Binary Relevance SGD",
+      "family": "Linear (SGD)",
+      "train_time_s": 1.41
+    },
+    {
+      "exact_match_accuracy": 0.2131596984235778,
+      "micro_precision": 0.5026656511805027,
+      "micro_recall": 0.5674978503869303,
+      "micro_f1": 0.5331179321486268,
+      "macro_precision": 0.2610979545575679,
+      "macro_recall": 0.3082296503150724,
+      "macro_f1": 0.2806563894229476,
+      "hamming_loss": 0.13205391820881882,
+      "micro_roc_auc": 0.8746028836927652,
+      "macro_roc_auc": 0.6740874051119956,
+      "threshold": 0.45,
+      "model": "Complement Naive Bayes (OvR)",
+      "family": "Probabilistic",
+      "train_time_s": 0.15
+    },
+    {
+      "exact_match_accuracy": 0.08361891706648389,
+      "micro_precision": 0.3834856396866841,
+      "micro_recall": 0.5051590713671539,
+      "micro_f1": 0.4359925788497217,
+      "macro_precision": 0.2099301600566971,
+      "macro_recall": 0.30328625394870373,
+      "macro_f1": 0.23966164063443673,
+      "hamming_loss": 0.17363490975554033,
+      "micro_roc_auc": 0.7873505111327358,
+      "macro_roc_auc": 0.5851050062475501,
+      "threshold": 0.45,
+      "model": "Decision Tree (MultiOutput)",
+      "family": "Tree-Based",
+      "train_time_s": 21.96
+    },
+    {
+      "exact_match_accuracy": 0.271418779986292,
+      "micro_precision": 0.5921971252566736,
+      "micro_recall": 0.6199484092863284,
+      "micro_f1": 0.6057550934677589,
+      "macro_precision": 0.39312589315541485,
+      "macro_recall": 0.26976955521985957,
+      "macro_f1": 0.28972433339255305,
+      "hamming_loss": 0.10720813342472013,
+      "micro_roc_auc": 0.9062764170767005,
+      "macro_roc_auc": 0.739008936802565,
+      "threshold": 0.4,
+      "model": "Random Forest (OvR)",
+      "family": "Ensemble (Bagging)",
+      "train_time_s": 7.38
+    },
+    {
+      "exact_match_accuracy": 0.2837559972583962,
+      "micro_precision": 0.593013468013468,
+      "micro_recall": 0.6057609630266552,
+      "micro_f1": 0.5993194385367928,
+      "macro_precision": 0.3785417505890185,
+      "macro_recall": 0.2747045874786738,
+      "macro_f1": 0.2973130570547042,
+      "hamming_loss": 0.10760795065113091,
+      "micro_roc_auc": 0.9096741989682537,
+      "macro_roc_auc": 0.7658539006088038,
+      "threshold": 0.3,
+      "model": "XGBoost (OvR)",
+      "family": "Ensemble (Boosting)",
+      "train_time_s": 90.95
+    }
+  ],
+  "tuning_comparisons": [
+    {
+      "model": "Logistic Regression (OvR)",
+      "method": "Grid Search (C, class_weight, FeatureUnion, threshold)",
+      "before_params": "Unigram TF-IDF, C=1.0, unweighted, thr=0.50",
+      "after_params": "Token+Char TF-IDF, C=2.0, balanced, thr=0.40",
+      "before": {
+        "exact_match_accuracy": 0.31871144619602465,
+        "micro_precision": 0.6949152542372882,
+        "micro_recall": 0.4230438521066208,
+        "micro_f1": 0.5259219668626403,
+        "macro_precision": 0.47311737978526436,
+        "macro_recall": 0.14015880777219683,
+        "macro_f1": 0.17769353025070864,
+        "hamming_loss": 0.1013251085218186,
+        "micro_roc_auc": 0.8982114743519528,
+        "macro_roc_auc": 0.7318348892964125,
+        "threshold": 0.5
+      },
+      "after": {
+        "exact_match_accuracy": 0.16175462645647704,
+        "micro_precision": 0.47509929728078215,
+        "micro_recall": 0.6685296646603611,
+        "micro_f1": 0.5554563314877656,
+        "macro_precision": 0.2583702374861936,
+        "macro_recall": 0.4008800853724199,
+        "macro_f1": 0.3094488453570574,
+        "hamming_loss": 0.14216358236234863,
+        "micro_roc_auc": 0.8868000901189386,
+        "macro_roc_auc": 0.763619473115705,
+        "threshold": 0.4,
+        "model": "Logistic Regression (OvR)",
+        "family": "Linear",
+        "train_time_s": 1.78
+      }
+    },
+    {
+      "model": "Linear SVM (OvR)",
+      "method": "Grid Search (C, class_weight, FeatureUnion, threshold)",
+      "before_params": "Unigram TF-IDF, C=1.0, unweighted, thr=0.00",
+      "after_params": "Token+Char TF-IDF, C=0.5, balanced, thr=-0.10",
+      "before": {
+        "exact_match_accuracy": 0.28032899246058945,
+        "micro_precision": 0.6329588014981273,
+        "micro_recall": 0.43594153052450557,
+        "micro_f1": 0.5162932790224033,
+        "macro_precision": 0.3182221586206047,
+        "macro_recall": 0.16958958921259593,
+        "macro_f1": 0.2032258102611929,
+        "hamming_loss": 0.1085218185972127,
+        "micro_roc_auc": 0.8752770200217868,
+        "macro_roc_auc": 0.7036109242193714,
+        "threshold": 0.0
+      },
+      "after": {
+        "exact_match_accuracy": 0.2008224811514736,
+        "micro_precision": 0.5162264150943396,
+        "micro_recall": 0.588134135855546,
+        "micro_f1": 0.5498392282958199,
+        "macro_precision": 0.29123638625979703,
+        "macro_recall": 0.3375558567648807,
+        "macro_f1": 0.31210399138930894,
+        "hamming_loss": 0.12794151245145077,
+        "micro_roc_auc": 0.8697922076568702,
+        "macro_roc_auc": 0.7396496116042279,
+        "threshold": -0.1,
+        "model": "Linear SVM (OvR)",
+        "family": "Margin / Kernel",
+        "train_time_s": 2.08
+      }
+    },
+    {
+      "model": "XGBoost (OvR)",
+      "method": "Random/Grid Search (n_estimators, depth, lr, threshold)",
+      "before_params": "Unigram TF-IDF, trees=40, depth=3, lr=0.30, thr=0.50",
+      "after_params": "Token+Char TF-IDF, trees=100, depth=5, lr=0.15, thr=0.30",
+      "before": {
+        "exact_match_accuracy": 0.34544208361891704,
+        "micro_precision": 0.6954314720812182,
+        "micro_recall": 0.471195184866724,
+        "micro_f1": 0.5617631983598155,
+        "macro_precision": 0.43640253946296026,
+        "macro_recall": 0.18580389103520023,
+        "macro_f1": 0.2214044922235966,
+        "hamming_loss": 0.09766963673749143,
+        "micro_roc_auc": 0.9050049284502523,
+        "macro_roc_auc": 0.7600996895183673,
+        "threshold": 0.5
+      },
+      "after": {
+        "exact_match_accuracy": 0.2837559972583962,
+        "micro_precision": 0.593013468013468,
+        "micro_recall": 0.6057609630266552,
+        "micro_f1": 0.5993194385367928,
+        "macro_precision": 0.3785417505890185,
+        "macro_recall": 0.2747045874786738,
+        "macro_f1": 0.2973130570547042,
+        "hamming_loss": 0.10760795065113091,
+        "micro_roc_auc": 0.9096741989682537,
+        "macro_roc_auc": 0.7658539006088038,
+        "threshold": 0.3,
+        "model": "XGBoost (OvR)",
+        "family": "Ensemble (Boosting)",
+        "train_time_s": 90.95
+      }
+    }
+  ],
+  "xai_top_features": {
+    "binary search": [
+      [
+        "tok: //",
+        4.26536700407107
+      ],
+      [
+        "tok: mid",
+        3.6043885506818687
+      ],
+      [
+        "tok: b //",
+        3.121597926892979
+      ],
+      [
+        "tok: // if",
+        3.035386842253906
+      ],
+      [
+        "tok: k int",
+        2.83040151414213
+      ],
+      [
+        "tok: /",
+        2.8081711492042563
+      ],
+      [
+        "tok: while",
+        2.735631269377571
+      ],
+      [
+        "tok: -",
+        2.700158018787053
+      ],
+      [
+        "tok: k",
+        2.3699908551830995
+      ],
+      [
+        "tok: n while",
+        2.2595396620764006
+      ]
+    ],
+    "dp": [
+      [
+        "tok: dp",
+        4.951599439114812
+      ],
+      [
+        "chr:  dp",
+        2.6685059521491605
+      ],
+      [
+        "tok: - *",
+        2.4236129839836735
+      ],
+      [
+        "tok: range q",
+        2.295335728454284
+      ],
+      [
+        "tok: q",
+        2.268955327584961
+      ],
+      [
+        "tok: dp i",
+        2.2092943208643394
+      ],
+      [
+        "tok: max",
+        2.167237769046671
+      ],
+      [
+        "tok: - if",
+        2.095808965275984
+      ],
+      [
+        "tok: prev",
+        2.0928424429248222
+      ],
+      [
+        "tok: r map",
+        1.9984051841874229
+      ]
+    ],
+    "bitmasks": [
+      [
+        "tok: &",
+        6.25148748010083
+      ],
+      [
+        "tok: <<",
+        5.701936324746821
+      ],
+      [
+        "tok: bin",
+        3.9206892664131874
+      ],
+      [
+        "tok: ^",
+        3.300372081071505
+      ],
+      [
+        "tok: << i",
+        3.050675363149781
+      ],
+      [
+        "tok: **",
+        2.9652901342589053
+      ],
+      [
+        "tok: == k",
+        2.8951085014547444
+      ],
+      [
+        "chr: bit",
+        2.553299526847593
+      ],
+      [
+        "chr: 2**",
+        2.4685395238348775
+      ],
+      [
+        "tok: otv",
+        2.397969523762121
+      ]
+    ],
+    "sortings": [
+      [
+        "tok: sort",
+        7.518685108624815
+      ],
+      [
+        "chr: sort",
+        4.746928445695147
+      ],
+      [
+        "chr: sor",
+        4.6980417253356554
+      ],
+      [
+        "tok: sorted",
+        3.994866153506515
+      ],
+      [
+        "chr: sort(",
+        3.547075157551613
+      ],
+      [
+        "chr: ort(",
+        3.5171030155744063
+      ],
+      [
+        "chr: .sor",
+        3.462277316896514
+      ],
+      [
+        "chr: .sort",
+        3.462277316896514
+      ],
+      [
+        "chr: .so",
+        3.4571007581081554
+      ],
+      [
+        "chr: rt(",
+        3.2321854225618645
+      ]
+    ]
+  },
+  "xai_local_example": {
+    "sample_index": 2,
+    "true_tags": [
+      "dp",
+      "binary search",
+      "two pointers"
+    ],
+    "binary_search_prob": 0.30895094333335005,
+    "code_snippet": "def main(): _, k = map(int, input().split()) s = input() def longest(s, k): l = r = f = 0 res = 0 while r < len(s): if s[r] == 'a': res = max(res, r - l + 1) elif f < k: f += 1 res = max(res, r - l + 1) else: while s[l] == 'a': l += 1 l += 1 f = k res = max(res, r - l + 1) r += 1 return res t = str.maketrans('ab', 'ba') s2 = s.translate(t) print(ma",
+    "top_contributions": [
+      {
+        "feature": "tok: k",
+        "contribution": 0.2726503634371379
+      },
+      {
+        "feature": "tok: while",
+        "contribution": 0.1914632899736002
+      },
+      {
+        "feature": "tok: l",
+        "contribution": 0.14011304154464876
+      },
+      {
+        "feature": "tok: -",
+        "contribution": 0.12934253915447366
+      },
+      {
+        "feature": "tok: max",
+        "contribution": 0.12523719180173537
+      },
+      {
+        "feature": "chr: ong",
+        "contribution": 0.12069977176781686
+      },
+      {
+        "feature": "tok: l +=",
+        "contribution": 0.1157135352132044
+      },
+      {
+        "feature": "tok: r -",
+        "contribution": 0.11227788385082242
+      }
+    ]
+  },
+  "classes": [
+    "implementation",
+    "greedy",
+    "dp",
+    "brute force",
+    "constructive algorithms",
+    "divide and conquer",
+    "binary search",
+    "two pointers",
+    "bitmasks",
+    "meet-in-the-middle",
+    "ternary search",
+    "sortings"
+  ]
+}

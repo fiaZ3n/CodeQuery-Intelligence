@@ -1,0 +1,10 @@
+{
+  "title": "CodeQuery CP Problems",
+  "id": "fiaz3n/codequery-cp-problems",
+  "licenses": [
+    {
+      "name": "unknown"
+    }
+  ],
+  "description": "A competitive programming question dataset for NLP-based problem classification and duplicate question detection."
+}

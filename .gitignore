@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets - keep large data on Kaggle
+data/raw/
+data/processed/
+*.parquet
+
+# Kaggle dataset exports
+kaggle_upload/*/*.csv
+
+# Model artifacts
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# Logs
+*.log
+
+# Test cache
+.pytest_cache/
+
+# Generated files
+*.db
+*.sqlite
+*.sqlite3
+
+# Node.js dependencies
+node_modules/
+
+# Generated files
+*.tsbuildinfo
+.pytest_cache/
+
+# Node.js dependencies
+node_modules/
+
+# Generated files
+*.tsbuildinfo
+.pytest_cache/

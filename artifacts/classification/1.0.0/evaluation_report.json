@@ -1,0 +1,509 @@
+{
+  "selected_model_key": "linear_svm",
+  "model_version": "1.0.0",
+  "dataset_version": "so-api-v1",
+  "evaluated_at": "2026-12-10T11:17:40.497675+00:00",
+  "experiments": [
+    {
+      "model_key": "naive_bayes",
+      "model_name": "TF-IDF + Multinomial Naive Bayes",
+      "best_hyperparameters": "alpha=0.1",
+      "validation_metrics": {
+        "accuracy": 0.7027777777777777,
+        "macro_precision": 0.8112685164155752,
+        "macro_recall": 0.595556374544735,
+        "macro_f1": 0.6394668424226048,
+        "weighted_f1": 0.682719849395299,
+        "confusion_matrix": [
+          [
+            32,
+            0,
+            0,
+            0,
+            0,
+            11,
+            1
+          ],
+          [
+            4,
+            5,
+            0,
+            1,
+            0,
+            17,
+            0
+          ],
+          [
+            1,
+            0,
+            16,
+            9,
+            0,
+            6,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            44,
+            0,
+            12,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            5,
+            13,
+            13,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            4,
+            0,
+            114,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            12,
+            29
+          ]
+        ],
+        "labels": [
+          "Debugging & Runtime Errors",
+          "Syntax & Compilation",
+          "Algorithms & Problem Solving",
+          "Data Structures",
+          "Complexity & Performance",
+          "Language & API Usage",
+          "Programming Concepts & Theory"
+        ]
+      },
+      "test_metrics": {
+        "accuracy": 0.7194444444444444,
+        "macro_precision": 0.8390330773457709,
+        "macro_recall": 0.6161389216560412,
+        "macro_f1": 0.6586030724578313,
+        "weighted_f1": 0.6991047420568887,
+        "confusion_matrix": [
+          [
+            29,
+            0,
+            0,
+            3,
+            0,
+            10,
+            1
+          ],
+          [
+            2,
+            4,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            0,
+            0,
+            17,
+            8,
+            0,
+            7,
+            3
+          ],
+          [
+            1,
+            0,
+            1,
+            43,
+            1,
+            10,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            19,
+            11,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            116,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            31
+          ]
+        ],
+        "labels": [
+          "Debugging & Runtime Errors",
+          "Syntax & Compilation",
+          "Algorithms & Problem Solving",
+          "Data Structures",
+          "Complexity & Performance",
+          "Language & API Usage",
+          "Programming Concepts & Theory"
+        ]
+      }
+    },
+    {
+      "model_key": "logistic_regression",
+      "model_name": "TF-IDF + Logistic Regression",
+      "best_hyperparameters": "C=2.0",
+      "validation_metrics": {
+        "accuracy": 0.775,
+        "macro_precision": 0.7775474495362686,
+        "macro_recall": 0.7706892147297321,
+        "macro_f1": 0.7704343972107947,
+        "weighted_f1": 0.7738860027117274,
+        "confusion_matrix": [
+          [
+            34,
+            2,
+            0,
+            0,
+            0,
+            6,
+            2
+          ],
+          [
+            1,
+            21,
+            1,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            20,
+            7,
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            48,
+            0,
+            5,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            2,
+            25,
+            3,
+            2
+          ],
+          [
+            3,
+            4,
+            4,
+            10,
+            3,
+            93,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            38
+          ]
+        ],
+        "labels": [
+          "Debugging & Runtime Errors",
+          "Syntax & Compilation",
+          "Algorithms & Problem Solving",
+          "Data Structures",
+          "Complexity & Performance",
+          "Language & API Usage",
+          "Programming Concepts & Theory"
+        ]
+      },
+      "test_metrics": {
+        "accuracy": 0.7972222222222223,
+        "macro_precision": 0.7916776089277701,
+        "macro_recall": 0.7890793698747391,
+        "macro_f1": 0.7855118879331272,
+        "weighted_f1": 0.7984552129421367,
+        "confusion_matrix": [
+          [
+            33,
+            3,
+            0,
+            2,
+            0,
+            2,
+            3
+          ],
+          [
+            2,
+            21,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            3,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            4,
+            45,
+            3,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            25,
+            5,
+            4
+          ],
+          [
+            2,
+            5,
+            1,
+            4,
+            1,
+            98,
+            10
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            39
+          ]
+        ],
+        "labels": [
+          "Debugging & Runtime Errors",
+          "Syntax & Compilation",
+          "Algorithms & Problem Solving",
+          "Data Structures",
+          "Complexity & Performance",
+          "Language & API Usage",
+          "Programming Concepts & Theory"
+        ]
+      }
+    },
+    {
+      "model_key": "linear_svm",
+      "model_name": "TF-IDF + Linear SVM",
+      "best_hyperparameters": "C=1.0",
+      "validation_metrics": {
+        "accuracy": 0.8194444444444444,
+        "macro_precision": 0.8431223478800662,
+        "macro_recall": 0.8034636515100587,
+        "macro_f1": 0.818749961133957,
+        "weighted_f1": 0.8190126286181006,
+        "confusion_matrix": [
+          [
+            37,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            1,
+            20,
+            0,
+            1,
+            0,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            22,
+            5,
+            1,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            50,
+            0,
+            6,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            3,
+            26,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            3,
+            9,
+            1,
+            102,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            38
+          ]
+        ],
+        "labels": [
+          "Debugging & Runtime Errors",
+          "Syntax & Compilation",
+          "Algorithms & Problem Solving",
+          "Data Structures",
+          "Complexity & Performance",
+          "Language & API Usage",
+          "Programming Concepts & Theory"
+        ]
+      },
+      "test_metrics": {
+        "accuracy": 0.8166666666666667,
+        "macro_precision": 0.8256699300369246,
+        "macro_recall": 0.7993365206729889,
+        "macro_f1": 0.8085886957746792,
+        "weighted_f1": 0.8165275986661227,
+        "confusion_matrix": [
+          [
+            35,
+            1,
+            0,
+            2,
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            19,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            27,
+            2,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            47,
+            3,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            25,
+            6,
+            1
+          ],
+          [
+            1,
+            3,
+            2,
+            3,
+            1,
+            102,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            39
+          ]
+        ],
+        "labels": [
+          "Debugging & Runtime Errors",
+          "Syntax & Compilation",
+          "Algorithms & Problem Solving",
+          "Data Structures",
+          "Complexity & Performance",
+          "Language & API Usage",
+          "Programming Concepts & Theory"
+        ]
+      }
+    }
+  ]
+}

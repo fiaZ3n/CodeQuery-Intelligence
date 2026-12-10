@@ -1,0 +1,100 @@
+{
+  "selected_model_key": "code_ovr_linear_svm",
+  "model_version": "1.0.0",
+  "dataset_version": "cf-code-algo-v1",
+  "evaluated_at": "2026-12-10T16:22:30.562712+00:00",
+  "active_tags": [
+    "implementation",
+    "greedy",
+    "dp",
+    "brute force",
+    "constructive algorithms",
+    "divide and conquer",
+    "binary search",
+    "two pointers",
+    "bitmasks",
+    "meet-in-the-middle",
+    "ternary search",
+    "sortings"
+  ],
+  "experiments": [
+    {
+      "model_key": "code_ovr_logreg",
+      "model_name": "Code TF-IDF + One-vs-Rest Logistic Regression",
+      "validated_threshold": 0.45,
+      "supports_proba": true,
+      "validation_metrics": {
+        "micro_precision": 0.5013774104683195,
+        "micro_recall": 0.6122056703507929,
+        "micro_f1": 0.5512765036780615,
+        "macro_precision": 0.2851054101793495,
+        "macro_recall": 0.37177167522718957,
+        "macro_f1": 0.3182187047069221,
+        "hamming_loss": 0.12926950885066069,
+        "exact_match_ratio": 0.20269259536275244
+      },
+      "test_metrics": {
+        "micro_precision": 0.5066427289048474,
+        "micro_recall": 0.6066208082545141,
+        "micro_f1": 0.5521424378790843,
+        "macro_precision": 0.279181700140709,
+        "macro_recall": 0.3653778847825852,
+        "macro_f1": 0.3128176039086239,
+        "hamming_loss": 0.13074023303632626,
+        "exact_match_ratio": 0.19328307059629884
+      }
+    },
+    {
+      "model_key": "code_ovr_linear_svm",
+      "model_name": "Code TF-IDF + One-vs-Rest Linear SVM",
+      "validated_threshold": -0.1,
+      "supports_proba": false,
+      "validation_metrics": {
+        "micro_precision": 0.5248407643312102,
+        "micro_recall": 0.5939452186448823,
+        "micro_f1": 0.5572587917042381,
+        "macro_precision": 0.31005311348938763,
+        "macro_recall": 0.3441998483007929,
+        "macro_f1": 0.3193666092804425,
+        "hamming_loss": 0.12241336325105959,
+        "exact_match_ratio": 0.21166791323859388
+      },
+      "test_metrics": {
+        "micro_precision": 0.5215238095238095,
+        "micro_recall": 0.5885640584694755,
+        "micro_f1": 0.5530195920016159,
+        "macro_precision": 0.29212798093163755,
+        "macro_recall": 0.3333013504122767,
+        "macro_f1": 0.3107758473887872,
+        "hamming_loss": 0.12639936029243773,
+        "exact_match_ratio": 0.2069910897875257
+      }
+    },
+    {
+      "model_key": "code_binary_relevance_sgd",
+      "model_name": "Code TF-IDF + Binary Relevance (SGD Log-Loss)",
+      "validated_threshold": 0.5,
+      "supports_proba": true,
+      "validation_metrics": {
+        "micro_precision": 0.531895777178796,
+        "micro_recall": 0.568957232099952,
+        "micro_f1": 0.5498026468539586,
+        "macro_precision": 0.31006508740940225,
+        "macro_recall": 0.35172087414945125,
+        "macro_f1": 0.3252387229225744,
+        "hamming_loss": 0.12085514834205933,
+        "exact_match_ratio": 0.2198952879581152
+      },
+      "test_metrics": {
+        "micro_precision": 0.5276402640264026,
+        "micro_recall": 0.5498710232158212,
+        "micro_f1": 0.5385263157894736,
+        "macro_precision": 0.29265593650309357,
+        "macro_recall": 0.3324685566215887,
+        "macro_f1": 0.3072203469900762,
+        "hamming_loss": 0.1251999086132054,
+        "exact_match_ratio": 0.2083618917066484
+      }
+    }
+  ]
+}

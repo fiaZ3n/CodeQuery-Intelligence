@@ -1,0 +1,30 @@
+{
+  "method_key": "sbert_cosine",
+  "method_name": "Sentence-BERT + Cosine Similarity",
+  "representation": "sentence-transformers/all-MiniLM-L6-v2",
+  "index_version": "1.0.0",
+  "indexed_count": 2699,
+  "embedding_dim": 384,
+  "validated_threshold": 0.7,
+  "validation_eval": {
+    "evaluated_queries": 122,
+    "k": 5,
+    "precision_at_k": 0.1885245901639344,
+    "recall_at_k": 0.8229508196721312,
+    "f1_at_threshold": 0.4717948717948718,
+    "validated_threshold": 0.7,
+    "avg_retrieval_latency_ms": 1.30703513942073,
+    "notes": "Evaluated on 122 verified duplicate queries using pretrained Sentence-BERT. Latency reflects index cosine search over precomputed embeddings; unlinked pairs are not verified non-duplicates."
+  },
+  "test_eval": {
+    "evaluated_queries": 120,
+    "k": 5,
+    "precision_at_k": 0.2,
+    "recall_at_k": 0.8611111111111112,
+    "f1_at_threshold": 0.5690376569037656,
+    "validated_threshold": 0.7,
+    "avg_retrieval_latency_ms": 1.1096558916506183,
+    "notes": "Evaluated on 120 verified duplicate queries using pretrained Sentence-BERT. Latency reflects index cosine search over precomputed embeddings; unlinked pairs are not verified non-duplicates."
+  },
+  "evaluated_at": "2026-12-10T11:18:00.843727+00:00"
+}

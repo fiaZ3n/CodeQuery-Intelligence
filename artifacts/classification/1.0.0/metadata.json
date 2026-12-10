@@ -1,0 +1,22 @@
+{
+  "model_key": "linear_svm",
+  "model_name": "TF-IDF + Linear SVM",
+  "model_version": "1.0.0",
+  "dataset_version": "so-api-v1",
+  "best_hyperparameters": "C=1.0",
+  "labels": [
+    "Debugging & Runtime Errors",
+    "Syntax & Compilation",
+    "Algorithms & Problem Solving",
+    "Data Structures",
+    "Complexity & Performance",
+    "Language & API Usage",
+    "Programming Concepts & Theory"
+  ],
+  "confidence_supported": false,
+  "train_samples": 1670,
+  "validation_samples": 360,
+  "test_samples": 360,
+  "vocabulary_size": 24033,
+  "trained_at": "2026-12-10T11:17:40.497675+00:00"
+}
