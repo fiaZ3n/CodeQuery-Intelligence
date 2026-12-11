@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import logging
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.config import settings
 from backend.database import DatabaseError, SQLiteRepository
@@ -50,6 +52,7 @@ class AppState:
         self.retriever = DuplicateDetectionService(settings.artifacts_dir)
         self.tag_classifier = MultiLabelTagService(settings.artifacts_dir)
         self.code_classifier = CodeAlgorithmService(settings.artifacts_dir)
+        self.frontend_dist_dir = settings.frontend_dist_dir
 
     def startup(self) -> None:
         self.repo.init_db()
@@ -63,6 +66,9 @@ class AppState:
                 loader()
             except ModelUnavailableError as exc:
                 logger.warning("Model startup check warning: %s", exc)
+        self.repo.sync_code_evaluation_report_if_empty(
+            self.code_classifier.artifacts_dir / "code_algorithms" / "active" / "evaluation_report.json"
+        )
 
 
 app_state = AppState()
@@ -111,11 +117,12 @@ def create_app(state: AppState | None = None) -> FastAPI:
         indexed_count = active_state.repo.count_indexed_questions() if db_ok else 0
         cls_ok = active_state.classifier.loaded
         ret_ok = active_state.retriever.loaded
+        code_ok = active_state.code_classifier.loaded
 
         if not db_ok:
             status = "unavailable"
             detail = "SQLite database connection failed."
-        elif not cls_ok or not ret_ok:
+        elif not (code_ok or (cls_ok and ret_ok)):
             status = "degraded"
             detail = (
                 "Trained classification model and/or retrieval index artifacts are not loaded yet."
@@ -124,13 +131,21 @@ def create_app(state: AppState | None = None) -> FastAPI:
             status = "ok"
             detail = None
 
+        dataset_version = (
+            active_state.classifier.metadata.get("dataset_version")
+            if cls_ok
+            else active_state.code_classifier.metadata.get("dataset_version")
+            if code_ok
+            else None
+        )
+
         return HealthResponse(
             status=status,
             database_connected=db_ok,
             classification_model_loaded=cls_ok,
             retrieval_index_loaded=ret_ok,
             multilabel_model_loaded=active_state.tag_classifier.loaded,
-            code_model_loaded=active_state.code_classifier.loaded,
+            code_model_loaded=code_ok,
             active_model_name=active_state.classifier.metadata.get("model_name") if cls_ok else None,
             active_model_version=active_state.classifier.metadata.get("model_version")
             if cls_ok
@@ -142,14 +157,12 @@ def create_app(state: AppState | None = None) -> FastAPI:
             if active_state.tag_classifier.loaded
             else None,
             active_code_model_name=active_state.code_classifier.metadata.get("model_name")
-            if active_state.code_classifier.loaded
+            if code_ok
             else None,
             active_code_model_version=active_state.code_classifier.metadata.get("model_version")
-            if active_state.code_classifier.loaded
+            if code_ok
             else None,
-            dataset_version=active_state.classifier.metadata.get("dataset_version")
-            if cls_ok
-            else None,
+            dataset_version=dataset_version,
             indexed_question_count=indexed_count,
             detail=detail,
         )
@@ -324,14 +337,26 @@ def create_app(state: AppState | None = None) -> FastAPI:
 
     @application.get(f"{settings.api_prefix}/metrics", response_model=MetricsResponse)
     def get_metrics() -> MetricsResponse:
+        cls_loaded = active_state.classifier.loaded
+        code_loaded = active_state.code_classifier.loaded
+        active_model_name = (
+            active_state.classifier.metadata.get("model_name")
+            if cls_loaded
+            else active_state.code_classifier.metadata.get("model_name")
+            if code_loaded
+            else None
+        )
+        active_model_version = (
+            active_state.classifier.metadata.get("model_version")
+            if cls_loaded
+            else active_state.code_classifier.metadata.get("model_version")
+            if code_loaded
+            else None
+        )
         payload = active_state.repo.get_metrics_payload(
-            active_model_name=active_state.classifier.metadata.get("model_name")
-            if active_state.classifier.loaded
-            else None,
-            active_model_version=active_state.classifier.metadata.get("model_version")
-            if active_state.classifier.loaded
-            else None,
-            model_loaded=active_state.classifier.loaded,
+            active_model_name=active_model_name,
+            active_model_version=active_model_version,
+            model_loaded=cls_loaded or code_loaded,
         )
         return MetricsResponse(**payload)
 
@@ -365,6 +390,25 @@ def create_app(state: AppState | None = None) -> FastAPI:
             status="saved",
             created_at=created_at,
         )
+
+    dist_dir = Path(active_state.frontend_dist_dir)
+    index_file = dist_dir / "index.html"
+    if index_file.is_file():
+        assets_dir = dist_dir / "assets"
+        if assets_dir.is_dir():
+            application.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
+
+        dist_root = dist_dir.resolve()
+
+        @application.get("/{full_path:path}", include_in_schema=False)
+        def serve_spa(full_path: str):
+            if full_path == "api" or full_path.startswith("api/"):
+                raise HTTPException(status_code=404, detail="Not Found")
+            if full_path:
+                candidate = (dist_root / full_path).resolve()
+                if candidate.is_relative_to(dist_root) and candidate.is_file():
+                    return FileResponse(candidate)
+            return FileResponse(index_file)
 
     return application
 

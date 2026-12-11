@@ -1,7 +1,10 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import assert from 'node:assert/strict';
+import { afterEach, beforeEach, describe, it } from 'node:test';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import App from '../App';
+
+const originalFetch = globalThis.fetch;
 
 const mockHealth = {
   status: 'ok' as const,
@@ -86,20 +89,6 @@ const mockMetrics = {
       notes: 'Evaluated on verified duplicates',
       evaluated_at: '2026-12-10T10:00:00Z',
     },
-    {
-      method_key: 'sbert',
-      method_name: 'Sentence-BERT + Cosine Similarity',
-      representation: 'Sentence-BERT',
-      status: 'not_evaluated' as const,
-      k: null,
-      precision_at_k: null,
-      recall_at_k: null,
-      f1_at_threshold: null,
-      validated_threshold: null,
-      avg_retrieval_latency_ms: null,
-      notes: null,
-      evaluated_at: null,
-    },
   ],
   code_algorithm_experiments: [
     {
@@ -127,13 +116,18 @@ function getSidebarNav() {
   return screen.getByRole('navigation', { name: 'Primary Navigation' });
 }
 
-describe('CodeQuery Intelligence Frontend', () => {
+describe('CodeQuery Intelligence Frontend (pure Node.js)', () => {
   beforeEach(() => {
-    vi.restoreAllMocks();
+    globalThis.fetch = originalFetch;
+  });
+
+  afterEach(() => {
+    cleanup();
+    globalThis.fetch = originalFetch;
   });
 
   it('renders Analyze Code by default and navigates to Overview', async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+    globalThis.fetch = async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url.endsWith('/health')) {
         return new Response(JSON.stringify(mockHealth), { status: 200 });
@@ -142,33 +136,29 @@ describe('CodeQuery Intelligence Frontend', () => {
         return new Response(JSON.stringify(mockMetrics), { status: 200 });
       }
       return new Response(JSON.stringify({ detail: 'Not found' }), { status: 404 });
-    });
-    vi.stubGlobal('fetch', fetchMock);
+    };
 
     const user = userEvent.setup();
     render(<App />);
 
-    // Starts on Analyze Code
-    expect(
+    assert.ok(
       await screen.findByRole('heading', { level: 1, name: 'Analyze Code' }),
-    ).toBeInTheDocument();
-    expect(await screen.findByText('Models Ready')).toBeInTheDocument();
+    );
+    assert.ok(await screen.findByText('Models Ready'));
 
-    // Only Analyze Code and Overview exist in sidebar
     const nav = getSidebarNav();
-    expect(within(nav).queryByRole('button', { name: 'Question Library' })).not.toBeInTheDocument();
-    expect(within(nav).queryByRole('button', { name: 'Model Lab' })).not.toBeInTheDocument();
-    expect(within(nav).queryByRole('button', { name: 'Dataset & Pipeline' })).not.toBeInTheDocument();
+    assert.equal(within(nav).queryByRole('button', { name: 'Question Library' }), null);
+    assert.equal(within(nav).queryByRole('button', { name: 'Model Lab' }), null);
+    assert.equal(within(nav).queryByRole('button', { name: 'Dataset & Pipeline' }), null);
 
-    // Overview
     await user.click(within(nav).getByRole('button', { name: 'Overview' }));
-    expect(await screen.findByText('System Overview')).toBeInTheDocument();
-    expect(await screen.findByText('42')).toBeInTheDocument();
-    expect(await screen.findByText('Micro F1 55.3%')).toBeInTheDocument();
+    assert.ok(await screen.findByText('System Overview'));
+    assert.ok(await screen.findByText('42'));
+    assert.ok(await screen.findByText('Micro F1 55.3%'));
   });
 
   it('validates Analyze Code form and renders real code-only algorithm predictions', async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+    globalThis.fetch = async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url.endsWith('/health')) {
         return new Response(JSON.stringify(mockHealth), { status: 200 });
@@ -223,21 +213,18 @@ describe('CodeQuery Intelligence Frontend', () => {
         );
       }
       return new Response(JSON.stringify({}), { status: 200 });
-    });
-    vi.stubGlobal('fetch', fetchMock);
+    };
 
     const user = userEvent.setup();
     render(<App />);
 
-    expect(
+    assert.ok(
       await screen.findByRole('heading', { level: 1, name: 'Analyze Code' }),
-    ).toBeInTheDocument();
+    );
 
-    // Submit empty -> validation message shown
     await user.click(screen.getByRole('button', { name: /Predict Algorithms & Techniques/i }));
-    expect(screen.getByText(/at least 20 characters/i)).toBeInTheDocument();
+    assert.ok(screen.getByText(/at least 20 characters/i));
 
-    // Fill valid source code
     await user.type(
       screen.getByLabelText(/Source Code/i),
       'lo, hi = 0, 10**18\nwhile lo < hi:\n    mid = (lo + hi) // 2',
@@ -245,19 +232,18 @@ describe('CodeQuery Intelligence Frontend', () => {
     await user.click(screen.getByRole('button', { name: /Predict Algorithms & Techniques/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('Analysis #7')).toBeInTheDocument();
+      assert.ok(screen.getByText('Analysis #7'));
     });
-    expect(screen.getByText('binary search')).toBeInTheDocument();
-    expect(screen.getByText('greedy')).toBeInTheDocument();
-    expect(screen.getByText('two pointers')).toBeInTheDocument();
+    assert.ok(screen.getByText('binary search'));
+    assert.ok(screen.getByText('greedy'));
+    assert.ok(screen.getByText('two pointers'));
 
-    // Submit feedback
     await user.click(screen.getByRole('button', { name: /Accurate/i }));
-    expect(await screen.findByText('Feedback recorded')).toBeInTheDocument();
+    assert.ok(await screen.findByText('Feedback recorded'));
   });
 
   it('displays clear error state when backend returns 503 code model unavailable', async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+    globalThis.fetch = async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url.endsWith('/health')) {
         return new Response(
@@ -282,15 +268,14 @@ describe('CodeQuery Intelligence Frontend', () => {
         );
       }
       return new Response(JSON.stringify({}), { status: 200 });
-    });
-    vi.stubGlobal('fetch', fetchMock);
+    };
 
     const user = userEvent.setup();
     render(<App />);
 
-    expect(
+    assert.ok(
       await screen.findByText('Code-only algorithm model is not loaded on the backend'),
-    ).toBeInTheDocument();
+    );
 
     await user.type(
       screen.getByLabelText(/Source Code/i),
@@ -298,9 +283,9 @@ describe('CodeQuery Intelligence Frontend', () => {
     );
     await user.click(screen.getByRole('button', { name: /Predict Algorithms & Techniques/i }));
 
-    expect(await screen.findByText('Code analysis failed')).toBeInTheDocument();
-    expect(
+    assert.ok(await screen.findByText('Code analysis failed'));
+    assert.ok(
       screen.getByText('Code-only algorithm model artifacts are unavailable.'),
-    ).toBeInTheDocument();
+    );
   });
 });

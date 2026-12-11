@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     artifacts_dir: Path = PROJECT_ROOT / "artifacts"
     raw_data_dir: Path = PROJECT_ROOT / "data" / "raw"
     processed_data_dir: Path = PROJECT_ROOT / "data" / "processed"
+    frontend_dist_dir: Path = PROJECT_ROOT / "frontend" / "dist"
 
     allowed_origins: list[str] = [
         "http://localhost:5173",

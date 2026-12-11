@@ -70,7 +70,10 @@ export function AppShell({
     if (!health) {
       return { className: 'badge', label: 'Connecting...' };
     }
-    if (health.status === 'ok' && (health.code_model_loaded || health.classification_model_loaded)) {
+    if (
+      (health.status === 'ok' || health.code_model_loaded) &&
+      (health.code_model_loaded || health.classification_model_loaded)
+    ) {
       return { className: 'badge badge--success', label: 'Models Ready' };
     }
     return { className: 'badge badge--warning', label: 'Models Not Trained' };

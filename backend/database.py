@@ -182,6 +182,60 @@ class SQLiteRepository:
             logger.exception("Failed to initialize SQLite database at %s", self.db_path)
             raise DatabaseError(f"Database initialization failed: {exc}") from exc
 
+    def sync_code_evaluation_report_if_empty(self, report_path: Path) -> None:
+        """Seed evaluated code-only model metrics from disk on fresh deployments."""
+        if not report_path.is_file():
+            return
+        try:
+            payload = json.loads(report_path.read_text(encoding="utf-8"))
+        except Exception:
+            logger.warning("Could not parse code evaluation report at %s", report_path)
+            return
+
+        experiments = payload.get("experiments") or []
+        if not experiments:
+            return
+
+        selected_key = payload.get("selected_model_key")
+        model_version = str(payload.get("model_version") or "1.0.0")
+        evaluated_at = str(payload.get("evaluated_at") or utc_now_iso())
+        labels = json.dumps(payload.get("active_tags") or [])
+
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT COUNT(*) AS cnt FROM evaluation_results WHERE task_type = 'code_algorithms';"
+            ).fetchone()
+            if row and int(row["cnt"]) > 0:
+                return
+
+            for exp in experiments:
+                test_metrics = dict(exp.get("test_metrics") or {})
+                if "validated_threshold" in exp:
+                    test_metrics["validated_threshold"] = exp["validated_threshold"]
+                model_key = str(exp["model_key"])
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO evaluation_results (
+                        task_type, model_key, model_name, representation, split_evaluated,
+                        metrics_json, confusion_matrix_json, labels_json,
+                        is_selected, model_version, evaluated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        "code_algorithms",
+                        model_key,
+                        str(exp.get("model_name") or model_key),
+                        "TF-IDF (Code Tokens + Char N-grams)",
+                        "test",
+                        json.dumps(test_metrics),
+                        None,
+                        labels,
+                        1 if model_key == selected_key else 0,
+                        model_version,
+                        evaluated_at,
+                    ),
+                )
+
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:
         conn: sqlite3.Connection | None = None

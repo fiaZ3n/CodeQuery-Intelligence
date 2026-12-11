@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: codequery-intelligence
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PORT
+        value: "8000"

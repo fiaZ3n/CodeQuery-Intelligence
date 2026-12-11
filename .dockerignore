@@ -1,0 +1,16 @@
+.git
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+data/
+docs/
+kaggle_upload/
+frontend/node_modules
+frontend/dist
+artifacts/classification/
+artifacts/multilabel_tags/
+artifacts/retrieval/
+artifacts/retrieval_sbert/
+artifacts/code_algorithms/1.0.0/
+.DS_Store

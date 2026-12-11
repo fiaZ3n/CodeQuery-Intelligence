@@ -31,9 +31,10 @@ data/processed/
 # Kaggle dataset exports
 kaggle_upload/*/*.csv
 
-# Model artifacts
+# Model artifacts (keep active code-only model deployable via Git: 5.3 MB)
 *.pkl
 *.joblib
+!artifacts/code_algorithms/active/*.joblib
 *.pt
 *.pth
 

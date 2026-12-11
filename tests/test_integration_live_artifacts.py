@@ -9,6 +9,11 @@ from fastapi.testclient import TestClient
 from backend.config import settings
 from backend.database import SQLiteRepository
 from backend.main import AppState, create_app
+from backend.services import (
+    ClassificationService,
+    DuplicateDetectionService,
+    MultiLabelTagService,
+)
 
 
 @pytest.mark.skipif(
@@ -101,3 +106,47 @@ def test_real_code_only_algorithm_prediction_integration(tmp_path: Path) -> None
     }
     assert len(all_returned_tags) > 0
     assert "binary search" in all_returned_tags
+
+    # Verify fresh deployment health & auto-seeded metrics with ONLY code_algorithms loaded
+    empty_dir = tmp_path / "empty_models"
+    code_only_state = AppState()
+    code_only_state.repo = SQLiteRepository(tmp_path / "code_only_fresh.db")
+    code_only_state.classifier = ClassificationService(empty_dir)
+    code_only_state.retriever = DuplicateDetectionService(empty_dir)
+    code_only_state.tag_classifier = MultiLabelTagService(empty_dir)
+    code_only_state.startup()
+
+    code_only_client = TestClient(create_app(state=code_only_state))
+    health_resp = code_only_client.get("/api/v1/health")
+    assert health_resp.status_code == 200
+    assert health_resp.json()["status"] == "ok"
+    assert health_resp.json()["code_model_loaded"] is True
+    assert health_resp.json()["classification_model_loaded"] is False
+
+    metrics_resp = code_only_client.get("/api/v1/metrics")
+    assert metrics_resp.status_code == 200
+    metrics_body = metrics_resp.json()
+    assert metrics_body["overview"]["model_status"] == "loaded"
+    assert metrics_body["overview"]["active_classification_model"]
+    code_exps = metrics_body["code_algorithm_experiments"]
+    assert any(exp["status"] == "evaluated" for exp in code_exps)
+
+
+def test_spa_static_serving_when_dist_built(tmp_path: Path) -> None:
+    dist_dir = tmp_path / "dist"
+    (dist_dir / "assets").mkdir(parents=True)
+    (dist_dir / "index.html").write_text("<html><body>CodeQuery App</body></html>", encoding="utf-8")
+
+    state = AppState()
+    state.repo = SQLiteRepository(tmp_path / "spa.db")
+    state.frontend_dist_dir = dist_dir
+    state.startup()
+    client = TestClient(create_app(state=state))
+
+    root_resp = client.get("/")
+    assert root_resp.status_code == 200
+    assert "CodeQuery App" in root_resp.text
+
+    api_miss = client.get("/api/v1/does-not-exist")
+    assert api_miss.status_code == 404
+    assert api_miss.json()["detail"] == "Not Found"

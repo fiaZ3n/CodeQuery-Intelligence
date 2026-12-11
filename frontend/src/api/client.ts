@@ -7,7 +7,8 @@ import type {
   MetricsResponse,
 } from '../types/api';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '/api/v1';
+const API_BASE =
+  (globalThis as { __CODEQUERY_API_BASE__?: string }).__CODEQUERY_API_BASE__ ?? '/api/v1';
 
 export class ApiError extends Error {
   status: number;

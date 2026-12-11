@@ -8,7 +8,12 @@ from fastapi.testclient import TestClient
 
 from backend.database import DatabaseError, SQLiteRepository
 from backend.main import AppState, create_app
-from backend.services import ClassificationService, DuplicateDetectionService
+from backend.services import (
+    ClassificationService,
+    CodeAlgorithmService,
+    DuplicateDetectionService,
+    MultiLabelTagService,
+)
 
 
 def make_test_client(tmp_path: Path) -> TestClient:
@@ -16,6 +21,9 @@ def make_test_client(tmp_path: Path) -> TestClient:
     state.repo = SQLiteRepository(tmp_path / "test.db")
     state.classifier = ClassificationService(tmp_path / "artifacts")
     state.retriever = DuplicateDetectionService(tmp_path / "artifacts")
+    state.tag_classifier = MultiLabelTagService(tmp_path / "artifacts")
+    state.code_classifier = CodeAlgorithmService(tmp_path / "artifacts")
+    state.frontend_dist_dir = tmp_path / "no_dist"
     state.startup()
     app = create_app(state=state)
     return TestClient(app)
@@ -84,6 +92,9 @@ def test_questions_and_feedback_not_found_and_db_error(tmp_path: Path, monkeypat
     state.repo = SQLiteRepository(tmp_path / "test.db")
     state.classifier = ClassificationService(tmp_path / "artifacts")
     state.retriever = DuplicateDetectionService(tmp_path / "artifacts")
+    state.tag_classifier = MultiLabelTagService(tmp_path / "artifacts")
+    state.code_classifier = CodeAlgorithmService(tmp_path / "artifacts")
+    state.frontend_dist_dir = tmp_path / "no_dist"
     state.startup()
     client = TestClient(create_app(state=state))
 
